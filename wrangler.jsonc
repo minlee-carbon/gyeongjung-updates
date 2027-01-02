@@ -1,0 +1,14 @@
+{
+  // 경중일기 새 기록 알림 서버. 무료 요금제의 기능만 쓴다. 넣어야 할 비밀값은 없다(알림용 열쇠는 처음 켜질 때 스스로 만들어 안에만 둔다).
+  "name": "gyeongjung-updates",
+  "main": "bell/src/index.js",
+  "compatibility_date": "2026-08-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "durable_objects": { "bindings": [{ "name": "BELL", "class_name": "Bell" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Bell"] }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": { "FROM": "https://gyeongjung.pages.dev", "OPEN": "https://gyeongjung.pages.dev" }
+}
